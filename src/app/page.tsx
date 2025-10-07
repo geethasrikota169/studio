@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import Image from "next/image";
 import {
   BookOpen,
@@ -52,14 +52,19 @@ const categoryIcons: { [key: string]: React.ElementType } = {
 
 export default function EventsPage() {
   const { toast } = useToast();
-  const [selectedDate, setSelectedDate] = useState<Date | undefined>(new Date());
+  const [selectedDate, setSelectedDate] = useState<Date | undefined>(undefined);
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [selectedEvent, setSelectedEvent] = useState<Event | null>(null);
   const [rsvpedEvents, setRsvpedEvents] = useState<Set<string>>(new Set());
 
+  useEffect(() => {
+    setSelectedDate(new Date());
+  }, []);
+
   const filteredEvents = useMemo(() => {
+    if (!selectedDate) return [];
     return allEvents.filter((event) => {
-      const dateMatch = selectedDate ? isSameDay(event.date, selectedDate) : true;
+      const dateMatch = isSameDay(event.date, selectedDate);
       const categoryMatch =
         selectedCategory === "All" || event.category === selectedCategory;
       return dateMatch && categoryMatch;
@@ -132,7 +137,7 @@ export default function EventsPage() {
           <h2 className="font-headline text-3xl font-semibold mb-4">
             Events for {selectedDate ? format(selectedDate, "PPP") : "All Dates"}
           </h2>
-          {filteredEvents.length > 0 ? (
+          {selectedDate && filteredEvents.length > 0 ? (
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3">
               {filteredEvents.map((event) => {
                 const CategoryIcon = categoryIcons[event.category];
@@ -176,9 +181,11 @@ export default function EventsPage() {
           ) : (
             <div className="flex flex-col items-center justify-center text-center py-16 rounded-lg border-2 border-dashed bg-card">
               <CalendarIcon className="h-16 w-16 text-muted-foreground mb-4" />
-              <h3 className="font-headline text-xl font-semibold">No Events Found</h3>
+              <h3 className="font-headline text-xl font-semibold">
+                {selectedDate ? 'No Events Found' : 'Loading events...'}
+              </h3>
               <p className="text-muted-foreground mt-2">
-                Try selecting a different date or category.
+                {selectedDate ? 'Try selecting a different date or category.' : 'Please wait.'}
               </p>
             </div>
           )}
