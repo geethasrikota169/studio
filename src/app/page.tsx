@@ -99,7 +99,7 @@ export default function EventsPage() {
         </p>
       </header>
 
-      <div className="grid grid-cols-1 gap-8 md:grid-cols-3 lg:grid-cols-4">
+      <div className="grid grid-cols-1 gap-8 md:grid-cols-4">
         <aside className="lg:col-span-1 md:col-span-1 col-span-1 space-y-6">
           <Card>
             <CardContent className="p-1 flex justify-center">
@@ -107,7 +107,7 @@ export default function EventsPage() {
                 mode="single"
                 selected={selectedDate}
                 onSelect={setSelectedDate}
-                className="rounded-md"
+                className="rounded-md w-full"
               />
             </CardContent>
           </Card>
@@ -133,12 +133,12 @@ export default function EventsPage() {
           </Card>
         </aside>
 
-        <main className="md:col-span-2 lg:col-span-3">
+        <main className="md:col-span-3">
           <h2 className="font-headline text-3xl font-semibold mb-4">
             Events for {selectedDate ? format(selectedDate, "PPP") : "All Dates"}
           </h2>
           {selectedDate && filteredEvents.length > 0 ? (
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3">
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {filteredEvents.map((event) => {
                 const CategoryIcon = categoryIcons[event.category];
                 const eventImage = getPlaceholderImage(event.image);
