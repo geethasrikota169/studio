@@ -1,3 +1,82 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "campus-map",
+      "description": "An illustrative map of a university campus.",
+      "imageUrl": "https://picsum.photos/seed/campusmap/1200/900",
+      "imageHint": "campus map"
+    },
+    {
+      "id": "avatar1",
+      "description": "Avatar for a student named Alex.",
+      "imageUrl": "https://images.unsplash.com/photo-1621274790572-7c32596bc67f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxzdHVkZW50JTIwcG9ydHJhaXR8ZW58MHx8fHwxNzU5Nzg0ODg3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "student portrait"
+    },
+    {
+      "id": "avatar2",
+      "description": "Avatar for a student named Brenda.",
+      "imageUrl": "https://images.unsplash.com/photo-1656338997878-279d71d48f6e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxwZXJzb24lMjBzbWlsaW5nfGVufDB8fHx8MTc1OTc3OTYxOXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "person smiling"
+    },
+    {
+      "id": "avatar3",
+      "description": "Avatar for a student named Charles.",
+      "imageUrl": "https://images.unsplash.com/photo-1621274790572-7c32596bc67f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHx1bml2ZXJzaXR5JTIwc3R1ZGVudHxlbnwwfHx8fDE3NTk3NTQ3MzR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "university student"
+    },
+    {
+      "id": "event-workshop",
+      "description": "Students collaborating in a workshop.",
+      "imageUrl": "https://picsum.photos/seed/workshop1/600/400",
+      "imageHint": "students workshop"
+    },
+    {
+      "id": "event-social",
+      "description": "Students at a campus social event.",
+      "imageUrl": "https://picsum.photos/seed/social1/600/400",
+      "imageHint": "campus party"
+    },
+    {
+      "id": "event-sports",
+      "description": "A university sports team in action.",
+      "imageUrl": "https://picsum.photos/seed/sports1/600/400",
+      "imageHint": "college basketball"
+    },
+    {
+      "id": "event-academic",
+      "description": "A lecturer giving a presentation in a hall.",
+      "imageUrl": "https://picsum.photos/seed/academic1/600/400",
+      "imageHint": "lecture hall"
+    },
+    {
+      "id": "event-concert",
+      "description": "A band playing a concert on campus.",
+      "imageUrl": "https://picsum.photos/seed/concert1/600/400",
+      "imageHint": "live concert"
+    },
+    {
+      "id": "feed1",
+      "description": "A picture of the university library at sunset.",
+      "imageUrl": "https://picsum.photos/seed/feed1/800/600",
+      "imageHint": "university library"
+    },
+    {
+      "id": "feed2",
+      "description": "Students studying on the campus lawn.",
+      "imageUrl": "https://picsum.photos/seed/feed2/800/600",
+      "imageHint": "students lawn"
+    },
+    {
+      "id": "feed3",
+      "description": "A cup of coffee on a table with a textbook.",
+      "imageUrl": "https://picsum.photos/seed/feed3/800/600",
+      "imageHint": "coffee study"
+    },
+    {
+      "id": "profile-avatar",
+      "description": "Profile picture for the main user.",
+      "imageUrl": "https://picsum.photos/seed/mainuser/400/400",
+      "imageHint": "person selfie"
+    }
+  ]
 }
