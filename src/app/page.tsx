@@ -102,7 +102,7 @@ export default function EventsPage() {
       <div className="grid grid-cols-1 gap-8 md:grid-cols-3 lg:grid-cols-4">
         <aside className="lg:col-span-1 md:col-span-1 col-span-1 space-y-6">
           <Card>
-            <CardContent className="p-0">
+            <CardContent className="p-1 flex justify-center">
               <Calendar
                 mode="single"
                 selected={selectedDate}
