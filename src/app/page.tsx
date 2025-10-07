@@ -41,6 +41,7 @@ import {
 import { allEvents, Event } from "@/lib/data";
 import { getPlaceholderImage } from "@/lib/placeholder-images";
 import { useToast } from "@/hooks/use-toast";
+import { AnimatedTestimonials } from "@/components/ui/animated-testimonials";
 
 const categoryIcons: { [key: string]: React.ElementType } = {
   Workshop: BookOpen,
@@ -59,7 +60,9 @@ export default function EventsPage() {
 
   useEffect(() => {
     // Set initial date only on the client to avoid hydration mismatch
-    setSelectedDate(new Date());
+    if (typeof window !== 'undefined') {
+      setSelectedDate(new Date());
+    }
   }, []);
 
   const filteredEvents = useMemo(() => {
@@ -89,6 +92,17 @@ export default function EventsPage() {
 
   const EventIcon = categoryIcons[selectedEvent?.category ?? ''] || CalendarIcon;
 
+  const allEventsForTestimonials = allEvents.map(event => {
+    const eventImage = getPlaceholderImage(event.image);
+    return {
+      quote: event.description,
+      name: event.title,
+      designation: `${event.category} - ${format(event.date, "p")} @ ${event.location}`,
+      src: eventImage?.imageUrl ?? '',
+      imageHint: eventImage?.imageHint ?? ''
+    }
+  }).filter(e => e.src);
+
   return (
     <div className="container mx-auto p-4 md:p-6">
       <header className="mb-6 md:mb-8">
@@ -109,6 +123,9 @@ export default function EventsPage() {
                 selected={selectedDate}
                 onSelect={setSelectedDate}
                 className="rounded-md"
+                classNames={{
+                  cell: "text-center text-sm p-0 relative [&:has([aria-selected])]:bg-accent first:[&:has([aria-selected])]:rounded-l-md last:[&:has([aria-selected])]:rounded-r-md focus-within:relative focus-within:z-20 w-full",
+                }}
               />
             </CardContent>
           </Card>
@@ -139,7 +156,7 @@ export default function EventsPage() {
             Events for {selectedDate ? format(selectedDate, "PPP") : "All Dates"}
           </h2>
           {selectedDate && filteredEvents.length > 0 ? (
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3">
               {filteredEvents.map((event) => {
                 const CategoryIcon = categoryIcons[event.category];
                 const eventImage = getPlaceholderImage(event.image);
@@ -192,6 +209,15 @@ export default function EventsPage() {
           )}
         </main>
       </div>
+
+      <section className="mt-16">
+        <h2 className="font-headline text-3xl font-semibold mb-4 text-center">
+          All Events
+        </h2>
+        <div className="relative flex flex-col items-center justify-center">
+          <AnimatedTestimonials items={allEventsForTestimonials} />
+        </div>
+      </section>
 
       {selectedEvent && (
         <Dialog open={!!selectedEvent} onOpenChange={() => setSelectedEvent(null)}>
