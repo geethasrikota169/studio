@@ -58,6 +58,7 @@ export default function EventsPage() {
   const [rsvpedEvents, setRsvpedEvents] = useState<Set<string>>(new Set());
 
   useEffect(() => {
+    // Set initial date only on the client to avoid hydration mismatch
     setSelectedDate(new Date());
   }, []);
 
@@ -107,7 +108,7 @@ export default function EventsPage() {
                 mode="single"
                 selected={selectedDate}
                 onSelect={setSelectedDate}
-                className="rounded-md w-full"
+                className="rounded-md"
               />
             </CardContent>
           </Card>
