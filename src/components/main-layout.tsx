@@ -29,18 +29,17 @@ function NavLink({
   isActive: boolean;
 }) {
   return (
-    <Link href={href} legacyBehavior passHref>
-      <a
-        className={cn(
-          "flex flex-col items-center justify-center gap-1 rounded-md p-2 text-sm font-medium transition-colors md:flex-row md:justify-start md:gap-3 md:px-3 md:py-2",
-          isActive
-            ? "bg-primary/10 text-primary"
-            : "text-muted-foreground hover:bg-primary/5 hover:text-primary"
-        )}
-      >
-        <Icon className="h-6 w-6 md:h-5 md:w-5" />
-        <span className="text-xs md:text-sm">{label}</span>
-      </a>
+    <Link
+      href={href}
+      className={cn(
+        "flex flex-col items-center justify-center gap-1 rounded-md p-2 text-sm font-medium transition-colors md:flex-row md:justify-start md:gap-3 md:px-3 md:py-2",
+        isActive
+          ? "bg-primary/10 text-primary"
+          : "text-muted-foreground hover:bg-primary/5 hover:text-primary"
+      )}
+    >
+      <Icon className="h-6 w-6 md:h-5 md:w-5" />
+      <span className="text-xs md:text-sm">{label}</span>
     </Link>
   );
 }
